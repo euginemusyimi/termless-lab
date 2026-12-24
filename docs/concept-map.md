@@ -81,7 +81,7 @@ Verifying whether a service is actually reachable from *outside* your own networ
 
 **Real-world roles/scenarios this shows up in:**
 - Self-hosting anything (VPN, mail server, web server) on residential internet
-- Diagnosing "works internally, fails externally" tickets — a very common MSP pattern
+- Diagnosing "works internally, fails externally" problems
 - Confirming NAT/firewall/ISP configuration changes actually took effect end-to-end, not just locally
 
 | Task / Lab | Tool used | What angle did this task add? | Broke on purpose? (Y/N + result) |
@@ -123,7 +123,7 @@ Some ISPs block unsolicited inbound connections by policy (regardless of port), 
 
 **Real-world roles/scenarios this shows up in:**
 - Anyone self-hosting on residential/consumer-tier internet
-- MSP client sites where "just port-forward it" doesn't work despite correct configuration
+- Residential or small-office networks where "just port-forward it" doesn't work despite correct configuration
 - Deciding between residential vs. business-tier ISP plans for a client with an inbound-service requirement
 
 | Task / Lab | Tool used | What angle did this task add? | Broke on purpose? (Y/N + result) |
@@ -170,7 +170,7 @@ On an inbound WAN rule, "Source" means where the traffic is *coming from* (must 
 |---|---|---|---|
 | WireGuard remote access — ISP blocking inbound | OPNsense Firewall Rules | Caught two real mistakes in the same rule over the course of debugging: first an over-broad "any/any" rule, then later a genuinely wrong `Source: WAN address` (should have been `any`) that would have silently prevented all real client traffic from matching, independent of the ISP-blocking issue found later. | N — real mistakes, not injected |
 
-**Related concepts:** `#firewall-rule-misconfiguration` (see Part 1 ACL work also)
+**Related concepts:** `#firewall-rule-misconfiguration`
 
 **Still fuzzy on:**
 - [ ] None currently — this one passed the "explain to a junior" test cleanly in the debrief
@@ -187,8 +187,8 @@ On an inbound WAN rule, "Source" means where the traffic is *coming from* (must 
 A VLAN tag labels each frame with the virtual network it belongs to; if a VM's NIC tag doesn't match the intended VLAN, the VM can hold a valid-looking IP yet never reach its gateway, because the layer-2 path (ARP) fails before routing begins.
 
 **Real-world roles/scenarios this shows up in:**
-- Any virtualised or switched environment with segmented networks (MSP client sites, data centers)
-- "Host is up but unreachable" tickets after hypervisor or switch changes
+- Any virtualised or switched environment with segmented networks (small offices, data centers)
+- "Host is up but unreachable" problems after hypervisor or switch changes
 - Network segmentation audits (are workloads actually on the VLAN the design says)
 
 | Task / Lab | Tool used | What angle did this task add? | Broke on purpose? (Y/N + result) |
@@ -250,16 +250,16 @@ When inbound connections are blocked (ISP policy, CGNAT), have every endpoint co
 **Real-world roles/scenarios this shows up in:**
 - Remote access to sites on residential/consumer ISPs or behind CGNAT
 - Zero-trust access products and site-to-site connectivity without firewall holes
-- Contractor/offshore staff access to internal resources
+- Remote staff access to internal resources without firewall holes
 
 | Task / Lab | Tool used | What angle did this task add? | Broke on purpose? (Y/N + result) |
 |---|---|---|---|
-| NetBird remote access into the homelab | NetBird (hosted control plane), `netbird-router` routing-peer VM, `netbird status -d` | The direction of connection initiation is the design lever: WireGuard/OpenVPN needed inbound; NetBird clients and the routing peer only dial out (STUN/TURN relays visible in status). Lazy connection means a peer shows Idle until traffic is sent. | N — worked around the ISP block; phone on cellular reached the lab (user-confirmed) |
+| NetBird remote access into the homelab | NetBird (hosted control plane), `netbird-router` routing-peer VM, `netbird status -d` | The direction of connection initiation is the design lever: WireGuard/OpenVPN needed inbound; NetBird clients and the routing peer only dial out (STUN/TURN relays visible in status). Lazy connection means a peer shows Idle until traffic is sent. | N — design worked around the ISP block; **end-to-end access from outside the lab not yet proven** (routing peer missing, ip_forward 0, peers Idle as of 19 Oct) |
 
 **Related concepts:** `#NAT` `#ISP-level-blocking` `#external-reachability-testing` `#lazy-connection`
 
 **Still fuzzy on:**
-- [ ] Whether the phone test went direct peer-to-peer or via relay — not checked (`Connection type` in `netbird status -d`)
+- [ ] Whether a remote test goes direct peer-to-peer or via relay (`Connection type` in `netbird status -d`) — not tested yet
 
 ---
 
@@ -270,7 +270,7 @@ Access is denied until a policy explicitly allows a source group to reach a dest
 
 **Real-world roles/scenarios this shows up in:**
 - Zero-trust / least-privilege access design
-- Giving contractors or offshore staff access to only the systems they need
+- Giving remote users access to only the systems they need
 - Firewall rule design generally
 
 | Task / Lab | Tool used | What angle did this task add? | Broke on purpose? (Y/N + result) |
@@ -286,7 +286,7 @@ Access is denied until a policy explicitly allows a source group to reach a dest
 
 ## Coverage check (review every ~5–10 tasks)
 
-- **Concepts touched only once:** Service Health vs. Liveness (now also related to the netplan debrief), DHCP Service Conflicts, Socket-Level Diagnostics, External Reachability Testing, NAT & Double-NAT Topologies, ISP-Level Traffic Blocking/CGNAT, IPv4/IPv6 Dual-Stack Behavior, Firewall Rule Field Semantics, VLAN Tagging & Layer-2 Reachability (one debrief, but covers 3 incidents), Layered Diagnosis Order, Network Config Renderers & Silent Config Failure, Outbound-Initiated Connectivity & Mesh VPNs, Default-Deny Access Policies — 13 concepts, 5 debriefs done. Expected at this stage; look for second angles as more Part 1 incidents and Part 2 modules get debriefed.
+- **Concepts touched only once:** Service Health vs. Liveness (now also related to the netplan debrief), DHCP Service Conflicts, Socket-Level Diagnostics, External Reachability Testing, NAT & Double-NAT Topologies, ISP-Level Traffic Blocking/CGNAT, IPv4/IPv6 Dual-Stack Behavior, Firewall Rule Field Semantics, VLAN Tagging & Layer-2 Reachability (one debrief, but covers 3 incidents), Layered Diagnosis Order, Network Config Renderers & Silent Config Failure, Outbound-Initiated Connectivity & Mesh VPNs, Default-Deny Access Policies, Rule Action and Order Verification — 14 concepts, 7 debriefs done. Expected at this stage; look for second angles as more incidents get debriefed.
 - **Concepts touched 3+ times from different angles:** none yet.
 - **Concepts I still can't explain without notes:** none flagged — both debriefs so far passed the "explain to a junior" test cleanly.
 - **Real-world case studies collected so far:** 2 (Kea/dnsmasq port-conflict pattern; residential ISP inbound-blocking/CGNAT pattern) — both generic community-knowledge references so far, still worth finding a specific named incident/CVE/postmortem for at least one of these on a future pass.
@@ -299,9 +299,9 @@ Access is denied until a policy explicitly allows a source group to reach a dest
 
 | Concepts combined | Where this shows up in real infrastructure | Task(s) that revealed this |
 |---|---|---|
-| NAT/Double-NAT + External Reachability Testing + ISP-Level Blocking | Diagnosing "can't reach my self-hosted service from outside" tickets — the standard troubleshooting order is: confirm local config → confirm NAT/port-forward at every hop → test from a genuinely external vantage point → only then suspect the ISP. Real MSP/homelab pattern, not homelab-specific. | WireGuard remote access — ISP blocking inbound debrief |
+| NAT/Double-NAT + External Reachability Testing + ISP-Level Blocking | Diagnosing "can't reach my self-hosted service from outside" problems — the standard troubleshooting order is: confirm local config → confirm NAT/port-forward at every hop → test from a genuinely external vantage point → only then suspect the ISP. A pattern that applies well beyond a homelab. | WireGuard remote access — ISP blocking inbound debrief |
 | Outbound-Initiated Connectivity + ISP-Level Blocking + NAT | When inbound is blocked (ISP/CGNAT), change the direction of the connection rather than fight the block. The WireGuard diagnosis proved the limitation; NetBird's outbound-only design worked around it. | WireGuard ISP-blocking debrief + NetBird debrief |
-| VLAN Tagging & Layer-2 Reachability + Layered Diagnosis Order | "App can't connect" tickets: test gateway → external IP → DNS → app, and the first failing step names the layer. The NetBird timeout was really a VLAN-tag fault. | VLAN tag mismatch debrief |
+| VLAN Tagging & Layer-2 Reachability + Layered Diagnosis Order | "App can't connect" problems: test gateway → external IP → DNS → app, and the first failing step names the layer. The NetBird timeout was really a VLAN-tag fault. | VLAN tag mismatch debrief |
 | Network Config Renderers + Service Health vs. Liveness | "Applied without error" is not "in effect": `netplan apply` succeeded while the interface kept its DHCP lease. Same meta-lesson as Kea/dnsmasq — check real state. | netplan/NetworkManager debrief |
 | Service Health vs. Liveness + Socket-Level Diagnostics | Both incidents (Kea/dnsmasq and WireGuard) shared the same meta-lesson: "the tool/dashboard says it's fine" is not sufficient evidence — always verify with a lower-level, more direct check (socket ownership in one case, external reachability in the other) before trusting a status indicator. | dnsmasq/Kea port conflict debrief + WireGuard ISP-blocking debrief |
 
@@ -331,3 +331,31 @@ Senior engineers think in terms of "segmentation strategy" or "identity and acce
 
 7. **Deliberate practice with increasing difficulty, not repetition of the same task**
 A well-known finding from skill-acquisition research (not IT-specific, but heavily applied in IT training) is that repeating the same easy task doesn't build skill — you need tasks slightly above your current ability, with feedback. In IT this looks like: once a lab is "done," professionals change a variable (different topology, injected fault, different constraint) rather than just repeating the same steps. The "change one variable and see what breaks" step matches this directly.
+
+
+---
+
+## Concept: Verify a Firewall Rule With a Scan (Action, Order, Floating vs Interface)
+
+**One-line definition:**
+A rule is only effective if its Action, position and scope do what you think; prove it by testing from the affected network with a scanner, then read the rule when the result does not change.
+
+**Real-world roles/scenarios this shows up in:**
+- Hardening a management interface so only an admin VLAN can reach it
+- Reviewing inherited firewall rule sets
+- Checking that a "block" change really took effect after Apply
+
+| Task / Lab | Tool used | What angle did this task add? | Broke on purpose? (Y/N + result) |
+|---|---|---|---|
+| OPNsense GUI exposure | Nmap `-sV`, OPNsense Floating rules, aliases, Live View | The scan stayed unchanged after the rule was added. Cause: Action was Pass in a Floating Quick rule. Floating Quick rules are evaluated first. | N: fixed 24 Oct (Action = Block); re-scan shows 80/443 filtered, 53 open |
+
+| Restricting the WORKSTATIONS VLAN | OPNsense rules, aliases, rule CSV export, Live View | One field set to `any` in a ping rule let it match before the block rule; exporting the rules and reading columns found it. Logging was off, so blocks were invisible. | N: fixed 27 Oct; ping to other VLANs now blocked |
+
+| Restricting the SERVERS VLAN | OPNsense rules, aliases, curl, nmap, Live View | A "failed" test was run from the one VM allowed through by design; two VMs shared a hostname. Confirm the test source before trusting a result. | N: rules correct; re-test from VM 108 passed |
+
+| Restricting the DMZ VLAN | OPNsense interface rules, Live View, bash `/dev/tcp` | A minimal Debian install had no curl, nmap or sudo; a shell built-in tested the ports. Logs named the rule that blocked each attempt. | N: DMZ now internet-only; verified 1 Nov |
+
+**Related concepts:** `#firewall-rule-field-semantics` `#management-plane-exposure` `#layered-diagnosis`
+
+**Still fuzzy on:**
+- [ ] Whether the rule is better placed as an interface rule on SERVERS rather than Floating

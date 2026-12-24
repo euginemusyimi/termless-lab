@@ -8,7 +8,7 @@
 
 **Date:**
 **Task/lab name:** (short, specific — e.g. "OPNsense Kea DHCP port-67 conflict" not "networking stuff")
-**Related project:** (e.g. MSP Homelab / Module 4a / etc.)
+**Related project:** (e.g. the lab build, a specific VM or service)
 **Time spent:**
 
 ---
@@ -46,6 +46,8 @@ Step-by-step, concrete. Commands, tools, config screens touched. This is your bu
 ## 4. What would I do differently next time?
 
 Faster diagnostic path, a check I should have run first, an assumption I shouldn't have made, a step I'd automate.
+
+**AI assistance — what did it get wrong or leave stale?** (wrong command, outdated UI, bad test; write "none" if not used)
 
 ---
 
@@ -92,3 +94,7 @@ List every concept this task touched — these are what feed the Concept Map Ind
    - Broke on purpose? Y/N + result (from Section 3)
 4. If any tag doesn't have a concept section yet, create one using the index's block template.
 5. Every 5–10 debriefs, run the Coverage Check in the index.
+
+---
+
+*Short version:* for a fifteen-minute record of one failure, see the [evidence write-up](evidence-writeup.md). Keep both: the short one is quick to read, this one is for learning from twice.

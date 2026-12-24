@@ -27,6 +27,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - As-built: as-built.md
+  - Design rationale: design-rationale.md
   - Debriefs:
       - debriefs/index.md
       - dnsmasq / Kea conflict: debriefs/debrief-dnsmasq-kea-port-conflict.md
@@ -34,8 +35,43 @@ nav:
       - VLAN tag recurrence: debriefs/debrief-vlan-tag-recurrence.md
       - netplan / NetworkManager: debriefs/debrief-netplan-networkmanager-renderer.md
       - NetBird remote access: debriefs/debrief-netbird-remote-access.md
+      - OPNsense GUI exposure: debriefs/debrief-opnsense-gui-exposure.md
+      - WORKSTATIONS segmentation: debriefs/debrief-workstation-segmentation.md
+      - SERVERS segmentation: debriefs/debrief-servers-segmentation.md
+      - DMZ segmentation: debriefs/debrief-dmz-segmentation.md
+      - NTP and Floating rule order: debriefs/debrief-ntp-floating-rule-order.md
+      - NO-CARRIER cable fault: debriefs/debrief-no-carrier-cable-fault.md
+  - Runbooks:
+      - Host cannot reach its gateway: runbooks/gateway-unreachable.md
   - Concept map: concept-map.md
   - Roadmap: roadmap.md
-  - Debrief template: reference/debrief-template.md
   - Screenshot guide: reference/screenshots.md
   - Evidence checklist: reference/screenshot-checklist.md
+  - Lab plans:
+      - Small-business identity: plans/small-business-identity.md
+      - Network engineering labs: plans/network-engineering-labs.md
+      - Campus simulation (Lab B): plans/campus-simulation.md
+      - Linux administration (RHCSA): plans/linux-rhcsa-track.md
+      - Endpoint management (Intune): plans/endpoint-management-mdm.md
+      - Cloud VMs, backup and security tools: plans/cloud-backup-and-security-tools.md
+      - Running the lab like a service desk: plans/service-management.md
+      - Azure network, logging and Sentinel: plans/azure-security-operations.md
+      - Five security drills: plans/security-drills.md
+      - Using AI tools on my lab safely: plans/ai-in-the-lab.md
+      - Securing AI systems and agents: plans/ai-security.md
+      - Endpoint protection, device management and passwords: plans/endpoint-defence-stack.md
+      - Eight security controls with evidence: plans/control-evidence.md
+      - Automation, containers, web testing and storage: plans/platform-skills.md
+      - Six network projects: plans/network-projects.md
+      - Detection and analysis: plans/detection-and-analysis.md
+      - Risk, supply chain, automation and AI: plans/risk-supply-chain-automation-ai.md
+      - Running the network (operations): plans/network-operations.md
+  - Short write-ups:
+      - writeups/index.md
+      - Kea reporting healthy: writeups/kea-silent-dhcp.md
+      - The domain controller's clock: writeups/ntp-clock-skew.md
+  - Evidence write-up format: reference/evidence-writeup.md
+  - Debrief template: reference/debrief-template.md
+  - Change record template: reference/change-record-template.md
+  - Incident report template: reference/incident-report-template.md
+  - Evidence record template: reference/evidence-record-template.md

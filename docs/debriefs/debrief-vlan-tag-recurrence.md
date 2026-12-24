@@ -2,9 +2,9 @@
 
 ## 0. Task identifier
 
-**Date:** 2026-10-11 (latest incident); consolidates two earlier incidents from the MSP homelab build
+**Date:** 2026-10-11 (latest incident); consolidates two earlier incidents from the lab build
 **Task/lab name:** VM lands on the wrong VLAN (or none) after Proxmox changes — DC01, client VM, netbird-router
-**Related project:** MSP Homelab (Part 1) / NetBird routing peer (Part 1 VPN row, Part 6 Phase 8)
+**Related project:** Termless Lab: Proxmox VLAN-aware bridge and the `netbird-router` VM
 **Time spent:** (fill in — the netbird-router incident alone spanned Oct 9 to Oct 11 across sessions)
 
 ---
@@ -45,6 +45,31 @@ sudo netbird status       -> Management: Disconnected ... dial context: context 
 **Root cause:** VM NIC VLAN tag didn't match the intended VLAN, so frames were tagged for the wrong network (or untagged onto the flat network) and never reached the right OPNsense VLAN interface. What *triggers* the tag to change (host restart, hardware edit, something else) is **not established** — it is the open question from three incidents.
 
 **Fix:** Correct the tag in Proxmox → Network Device, then a full Stop → Start of the VM (not just a guest reboot).
+
+---
+
+### Evidence (screenshots)
+
+![Proxmox Network tab](../images/proxmox/web-network-bridges.png){ width="760" }
+*Figure: Proxmox node Network tab: `vmbr0` (WAN, 192.168.0.100/24 on nic0) and `vmbr1` (VLAN aware, trunk with no physical port).*
+
+![DC01 hardware tab with VLAN tag 20](../images/proxmox/vm101-dc01-hardware-tag20.png){ width="760" }
+*Figure: VM 101 (DC01): network device on `vmbr1` with VLAN tag 20.*
+
+![netbird-router hardware tab with VLAN tag 20](../images/proxmox/vm108-netbird-routing-hardware-tag20.png){ width="760" }
+*Figure: VM 108 (`netbird-router`): network device on `vmbr1` with VLAN tag 20.*
+
+![Domain join error](../images/active-directory/domain-join-dc-not-contacted.png){ width="760" }
+*Figure: Client VM: joining `TermlessSolution.local` fails with "An Active Directory Domain Controller ... could not be contacted".*
+
+![Client IPv4 DNS settings](../images/active-directory/client-ipv4-dns-setting.png){ width="760" }
+*Figure: Client DNS set to the DC (10.10.20.10), so the name was not the problem.*
+
+![PowerShell showing DNS set and ping to DC failing](../images/active-directory/client-dns-set-ping-dc-fails.png){ width="760" }
+*Figure: `Set-DnsClientServerAddress` then `ping 10.10.20.10`: 4 sent, 0 received (100% loss), the layer-2/3 failure that pointed at the VLAN tag.*
+
+![netbird-router cannot reach its gateway](../images/netbird/router-gateway-unreachable.png){ width="760" }
+*Figure: netbird-router (10.10.20.50): `Destination Host Unreachable` from its own address when pinging 10.10.20.1 and 1.1.1.1.*
 
 ---
 

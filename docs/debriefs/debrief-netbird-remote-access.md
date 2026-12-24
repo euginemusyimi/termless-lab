@@ -4,7 +4,7 @@
 
 **Date:** 2026-09-20 to 2026-10-12
 **Task/lab name:** NetBird mesh VPN with an Ubuntu routing-peer VM into the 10.10.0.0/16 homelab
-**Related project:** MSP Homelab Part 1 (VPN row), Part 6 Phase 8, Part 7 (Student-Facing IT / TEAM ia access layer)
+**Related project:** Termless Lab remote access (follows the WireGuard debrief)
 **Time spent:** (fill in)
 
 ---
@@ -21,10 +21,10 @@ Reach the homelab (VLANs 10/20/30/40) remotely without inbound port forwarding, 
 2. Built `netbird-router`, an Ubuntu Server VM in Proxmox (vmbr1, VLAN tag 20), static IP `10.10.20.50/24` (see netplan debrief).
 3. Installed the NetBird client, enrolled it with a setup key, confirmed `Management/Signal: Connected`.
 4. Re-read NetBird's current docs and found **Network Routes are deprecated in favour of Networks**; rebuilt the config that way: groups (`homelab-routers`, `homelab-resources`, `remote-clients`), a Network `homelab` with a resource `10.10.0.0/16`, an access policy `remote-clients` to `homelab-resources`, and the router VM as routing peer.
-5. Joined a domain VM and an iPhone; the phone on cellular reached the lab (user-confirmed).
+5. Enrolled the domain client VM (`DESKTOP-J2IQ606`) as a second peer. **Status:** both peers enrolled but showing *Idle* (lazy connection) with 0 B transferred, so I have **not yet proven** access from outside the lab. The Networks page shows no routing peer attached to `homelab`, and the router VM's `ip_forward` reads `0` (see Current state).
 
 ```
-sudo netbird up --setup-key <key>          # router VM enrolment
+sudo netbird up --setup-key <key>          # router VM enrolment (key never recorded here)
 sudo netbird status -d                     # Management/Signal/Relays, peer status, Networks
 cat /proc/sys/net/ipv4/ip_forward          # routing peer needs forwarding enabled
 ```
@@ -45,12 +45,55 @@ cat /proc/sys/net/ipv4/ip_forward          # routing peer needs forwarding enabl
 
 ---
 
+### Evidence (screenshots)
+
+![Oracle private IPv4 subnet dropdown greyed out](../images/oracle/private-ipv4-subnet-dropdown-greyed.png){ width="760" }
+*Figure: Oracle instance wizard: the private IPv4 prefix dropdown was greyed out until a subnet existed.*
+
+![Oracle subnet list empty](../images/oracle/subnet-no-matches-found.png){ width="760" }
+*Figure: "No subnets available for this VCN in the selected compartment" before the subnet was created manually.*
+
+![netbird status showing Management disconnected](../images/netbird/router-management-disconnected-dns-failure.png){ width="760" }
+*Figure: Router VM: `netbird status` shows Management and Signal disconnected; DNS lookups for `api.netbird.io` fail (also a mistyped `--on-pager` flag).*
+
+### Current state (19 Oct 2026)
+
+![NetBird Networks page: homelab network with 1 resource, 1 policy, no routing peers](../images/netbird/networks-homelab-no-routing-peer.png){ width="760" }
+*Figure: Networks → `homelab`: Resources 1, Policies 1, **Routing Peers: none** (only an "Add" button).*
+
+![NetBird policies list](../images/netbird/policies-list.png){ width="760" }
+*Figure: Policies: `homelab-resources Access` (remote-clients to homelab-resources) plus the account's **Default** policy (All to All).*
+
+![NetBird policy edit dialog](../images/netbird/policy-edit-all-protocols.png){ width="760" }
+*Figure: Policy editor: Protocol **ALL**, ports disabled, policy enabled. This is the broad policy I still need to tighten.*
+
+Router VM output (`netbird status -d`, peer public keys omitted):
+
+```
+Management: Connected to https://api.netbird.io:443
+Signal:     Connected to https://signal.netbird.io:443
+NetBird IP: 100.107.62.25/16      Interface: wt0     Lazy connection: false
+Peers count: 0/2 Connected        (both peers Idle, 0 B received / 0 B sent)
+Networks: -
+ip_forward: 0
+Daemon 0.80.0 (0.81.2 available)
+```
+
+Three findings from this evidence that I am fixing before calling the remote-access lab done:
+
+1. **No routing peer on the `homelab` network.** Without it the resource `10.10.0.0/16` has nothing to route through. Fix: Networks → homelab → Routing Peers → Add → pick `netbird-router`.
+2. **`net.ipv4.ip_forward` is `0`** on the router VM. A routing peer must forward packets. Fix: `echo 'net.ipv4.ip_forward=1' | sudo tee /etc/sysctl.d/99-ip-forward.conf && sudo sysctl --system`.
+3. **The Default All-to-All policy is still enabled**, which makes the "default-deny" design in this debrief untrue for the account. Fix: delete or disable it after the scoped policy is proven.
+
+---
+
 ## 4. What would I do differently next time?
 
 - Check the vendor's current docs before building, especially for SaaS products that redesign dashboards and deprecate features.
 - Have a no-quota fallback ready when depending on free-tier cloud capacity.
 - Build the router VM's monitoring in first so a drifted VLAN tag is noticed immediately.
 - Tighten the lab policy from `All` protocol to specific ports once the path is proven.
+- Check the whole chain (routing peer attached, forwarding on, policy scoped) before declaring it working, and test from a device that is genuinely outside the lab.
 
 ---
 
@@ -59,7 +102,7 @@ cat /proc/sys/net/ipv4/ip_forward          # routing peer needs forwarding enabl
 Named public incident: **not found yet.**
 
 **Link:** [How Routing Peers Work – NetBird Docs](https://docs.netbird.io/manage/networks/how-routing-peers-work) (design reference, not a postmortem)
-**Connection:** Real-world remote-access designs rely on the same pattern: routing peers inside the site, default-deny policies, and outbound-initiated connectivity so no inbound firewall holes are needed.
+**Connection:** Remote-access designs commonly use the same pattern: routing peers inside the site, default-deny policies, and outbound-initiated connectivity so no inbound firewall holes are needed.
 
 ---
 
@@ -71,7 +114,7 @@ Normal VPNs need the office to accept incoming connections, which fails if the I
 
 ## 7. Variation test (do this on a later pass, not required same-day)
 
-**Variable changed:** (proposed, not yet done) Remove the access policy and confirm the phone loses access while staying connected; then restore it scoped to specific ports only.
+**Variable changed:** (planned) After the routing peer is attached and forwarding is on, test from a laptop on a different network, then remove the access policy and confirm access stops while the peer stays connected, then restore it scoped to specific ports only.
 **Result:** (pending)
 
 ---

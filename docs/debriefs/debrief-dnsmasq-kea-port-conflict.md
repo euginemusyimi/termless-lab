@@ -2,9 +2,9 @@
 
 ## 0. Task identifier
 
-**Date:** (retroactive — pulled from earlier session of MSP Homelab build)
+**Date:** (retroactive write-up from an earlier session of the lab build)
 **Task/lab name:** OPNsense Kea DHCP not listening on port 67 — dnsmasq service conflict
-**Related project:** MSP Homelab (Part 1) — OPNsense VLAN/DHCP rebuild post-reinstall
+**Related project:** Termless Lab: OPNsense VLAN/DHCP rebuild after reinstall
 **Time spent:** ~1 session (diagnosis + fix + retest across 4 VLANs)
 
 ---
@@ -58,6 +58,19 @@ ping 8.8.8.8
 **Root cause:** Two DHCP-capable services (Kea and legacy dnsmasq) were both enabled on the box after the reinstall. Whichever grabbed port 67 first won the socket; the other kept running as a process but was functionally inert for DHCP purposes. Kea's own "Firewall rules" auto-checkbox only permits the DHCP protocol itself through the firewall — it does nothing about a port-binding conflict with another service.
 
 **Fix:** Disabled dnsmasq entirely (this OPNsense version has no split DNS/DHCP toggle — one Enable checkbox governs both), restarted Kea, confirmed via `sockstat` that Kea now owned the port, then confirmed via live log tail that it was actually negotiating leases (DISCOVER/OFFER/REQUEST/ACK), not just holding the socket.
+
+---
+
+### Evidence (screenshots)
+
+![Dnsmasq DNS and DHCP general settings](../images/opnsense/dnsmasq-settings-listen-port-53053.png){ width="760" }
+*Figure: Dnsmasq settings with the DNS listen port changed to 53053.*
+
+![Dnsmasq DHCP options](../images/opnsense/dnsmasq-dhcp-options.png){ width="760" }
+*Figure: Dnsmasq DHCP options (default domain "internal") while Kea was the intended DHCP server.*
+
+![Kea / ISC legacy DHCP registration options](../images/opnsense/kea-isc-legacy-options.png){ width="760" }
+*Figure: The ISC / Kea (legacy) registration options at the bottom of the same page.*
 
 ---
 
