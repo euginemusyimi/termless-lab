@@ -2,23 +2,25 @@
 
 # Termless Lab
 
-**Field notes from a Proxmox + OPNsense lab for MSP and systems administration work.**
+**My Proxmox + OPNsense homelab: what I built, what broke, and what I learned.**
 
-A hands-on lab built to practise and demonstrate systems and network administration: segmented VLANs, Active Directory, remote access without inbound ports, and the troubleshooting that went with each.
+I built this lab to learn systems and network administration by doing it: segmented VLANs, Active Directory, remote access without inbound ports, and the troubleshooting that came with each step. Every debrief is a real incident from my own build, with screenshots.
 
 ## Start here
 
 - **[As-built record](as-built.md)**: what the lab is right now
-- **[Debriefs](debriefs/index.md)**: real incidents, root causes and lessons
+- **[Debriefs](debriefs/index.md)**: incidents, root causes and lessons
+- **[Design rationale](design-rationale.md)**: why the lab is built this way and where it is weak
+- **[Runbook: host cannot reach its gateway](runbooks/gateway-unreachable.md)**: the layered checklist I use
 - **[Concept map](concept-map.md)**: the ideas behind them, indexed by concept
-- **[Roadmap](roadmap.md)**: what is done, in progress and planned
+- **[Roadmap](roadmap.md)**: what is built, in progress and planned
 - **[Screenshot guide](reference/screenshots.md)**: how evidence is captured and redacted
 
 ## Highlights
 
 - Segmented network (MGMT / SERVERS / WORKSTATIONS / DMZ) on OPNsense with Kea DHCP
-- Windows Server AD DC, domain-joined clients, GPOs
-- NetBird mesh VPN with a routing peer, working after the ISP blocked WireGuard
-- Port scans (Nmap) used to check what the firewall rules actually expose
+- Windows Server AD domain controller, a domain-joined client, GPOs
+- Remote access design with NetBird after my ISP blocked inbound WireGuard
+- Nmap scans to check what the firewall rules actually expose (and finding my "block" rule was a Pass rule)
 
 *Lab only. It holds no client data or production systems. No credentials are published here.*

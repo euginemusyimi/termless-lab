@@ -4,7 +4,7 @@
 
 **Date:** 2026-09-27
 **Task/lab name:** netbird-router static IP not applying (netplan `eth0` vs `ens18`, NetworkManager renderer)
-**Related project:** NetBird routing peer VM (Part 1 VPN row / Part 6 Phase 8)
+**Related project:** NetBird routing peer VM (`netbird-router`)
 **Time spent:** (fill in — roughly 40 minutes of back-and-forth)
 
 ---

@@ -2,16 +2,16 @@
 
 ## 0. Task identifier
 
-**Date:** (MSP Homelab build — Phase 3, WireGuard VPN attempt)
+**Date:** Sep 2026 (exact date: fill in)
 **Task/lab name:** WireGuard remote access setup — inbound connectivity blocked upstream of home network
-**Related project:** MSP Homelab (Part 1) — Phase 3 VPN
-**Time spent:** Multi-session (config build, client setup across desktop + iOS, dual-stack IPv4/IPv6 investigation, port-forwarding, ISP-blocking isolation)
+**Related project:** Termless Lab remote access (WireGuard attempt, before NetBird)
+**Time spent:** Multi-session (config build, client setup on the Windows desktop, dual-stack IPv4/IPv6 investigation, port-forwarding, ISP-blocking isolation)
 
 ---
 
 ## 1. What was I trying to do?
 
-Stand up a working WireGuard VPN on OPNsense so a remote client (outside the home network, on cellular data) could tunnel in and reach internal VLANs (SERVERS/AD, etc.) — demonstrating the "VPNs" required skill from the target job postings.
+Stand up a working WireGuard VPN on OPNsense so a remote client outside the home network could tunnel in and reach internal VLANs (SERVERS/AD, etc.). I wanted to learn how a self-hosted VPN behaves behind double NAT on a residential connection.
 
 ---
 
@@ -28,8 +28,8 @@ Stand up a working WireGuard VPN on OPNsense so a remote client (outside the hom
 
 # Client side
 - Desktop (Windows): built wg0.conf manually, imported into WireGuard app
-- iOS: separately generated/imported config, resulted in an IPv6 endpoint
-  mismatch vs. the desktop's IPv4 config — surfaced the dual-stack issue
+- Tried the same tunnel from a second client type; it picked an IPv6 endpoint
+  while the desktop used IPv4, which surfaced the dual-stack issue
 
 # Diagnostic chain (this is the real content of the task)
 Get-NetTCPConnection / WireGuard "Transfer" stats  → 0 B received, sent only
@@ -53,7 +53,7 @@ Get-NetTCPConnection / WireGuard "Transfer" stats  → 0 B received, sent only
 **What was the failure signature?** WireGuard client showed `Data sent` increasing steadily (handshake retries) but `Data received: 0 B`, indefinitely. No error message anywhere — UDP is connectionless, so a silently dropped/blocked packet produces no feedback at all, just an endlessly retrying client.
 
 **How did I diagnose it?** Worked outward from the client, methodically eliminating each layer:
-1. Verified config correctness (endpoint, keys) on both desktop and iOS clients — caught a real dual-stack (IPv4 vs IPv6) mismatch between the two clients along the way
+1. Verified config correctness (endpoint, keys) on both clients — caught a real dual-stack (IPv4 vs IPv6) mismatch between the two clients along the way
 2. Verified OPNsense's own WAN IP was a private DHCP-assigned address (`192.168.0.37`), confirming a double-NAT topology (home router → OPNsense)
 3. Verified/corrected the OPNsense WAN firewall rule (caught two real mistakes here: initially "any/any" instead of scoped, and later a wrong `Source: WAN address` value that would never match real client traffic)
 4. Verified the home router's port-forward rule via direct screenshot evidence
@@ -63,14 +63,24 @@ Get-NetTCPConnection / WireGuard "Transfer" stats  → 0 B received, sent only
 
 **Root cause:** ISP-level inbound traffic blocking, upstream of the home router entirely — not fixable via any local configuration change.
 
-**Fix:** No local fix exists for the original goal (direct home-to-client WireGuard). Documented as a hard external constraint. Real fixes going forward: (a) a cloud VPS acting as a relay, since outbound connections are never blocked, or (b) rely on Tailscale, which already works because it uses NAT-traversal/relay techniques designed for exactly this scenario.
+**Fix:** No local fix exists for the original goal (direct home-to-client WireGuard). Documented as a hard external constraint. Real fixes going forward: (a) a cloud VPS acting as a relay, since outbound connections are never blocked, or (b) use a mesh VPN such as NetBird (the next debrief), which works because it uses NAT-traversal/relay techniques designed for exactly this scenario.
+
+---
+
+### Evidence (screenshots)
+
+![OPNsense WAN pass rule for WireGuard](../images/wireguard/opnsense-wan-pass-rule.png){ width="760" }
+*Figure: WAN pass rule: TCP/UDP to the WAN address, destination port alias `Wireguard_Port`.*
+
+![WireGuard Windows client showing the tunnel active](../images/wireguard/windows-client-tunnel-active.png){ width="760" }
+*Figure: Windows client: tunnel Active, but "0 B received, 146.70 KiB sent". Keys and endpoint redacted.*
 
 ---
 
 ## 4. What would I do differently next time?
 
 - **Run the `canyouseeme.org` (or equivalent external reachability) test first**, before spending time on client-side config correctness. It's the single test that would have told me "this is an external/ISP problem" in five minutes, rather than discovering it only after ruling out every local possibility one at a time.
-- When two clients (desktop vs. iOS) show different endpoint types (IPv4 vs IPv6) for what should be the same config, treat that as an immediate red flag to investigate the network's dual-stack behavior early, rather than a side detail to note and move past.
+- When two clients (IPv4 vs. IPv6) show different endpoint types (IPv4 vs IPv6) for what should be the same config, treat that as an immediate red flag to investigate the network's dual-stack behavior early, rather than a side detail to note and move past.
 - Fix obviously-wrong firewall rule fields (like `Source: WAN address` on an inbound WAN rule) the moment they're spotted, rather than leaving them for later — they add noise to the diagnostic process even when they aren't the actual root cause.
 
 ---
@@ -79,7 +89,7 @@ Get-NetTCPConnection / WireGuard "Transfer" stats  → 0 B received, sent only
 
 **Link:** Search "ISP blocking inbound VPN ports residential" / "CGNAT vs ISP port blocking WireGuard" — this is a widely documented, common problem for anyone self-hosting a VPN, mail server, or any inbound service on residential internet. Many home-lab and self-hosting communities (r/selfhosted, r/homelab) have extensive threads specifically about this exact symptom (0 bytes received, config verified correct, still failing) with ISP-level blocking as the resolution in a large fraction of cases.
 
-**Connection:** This mirrors a real architectural decision MSPs and remote-work-enabling IT teams face constantly: not every client site has straightforward, unrestricted inbound internet access (ISP policy, business-tier vs residential-tier plans, carrier-grade NAT on cellular/some fiber providers). The standard real-world answer is exactly what's proposed here — a cloud relay/bastion host that clients dial into, since outbound-initiated connections almost always work even when inbound is blocked. This is the same underlying pattern as SD-WAN's centralized-controller model (Module 4b) and cloud VPN gateways (Module 1a) — a third party mediates connectivity rather than relying on direct site-to-site inbound reachability.
+**Connection:** Residential connections often block unsolicited inbound traffic (ISP policy, CGNAT, residential vs business tiers), so the common answer is to make the tunnel outbound-initiated (a cloud relay, or a mesh VPN that does NAT traversal). That is why I moved to NetBird next.
 
 ---
 
