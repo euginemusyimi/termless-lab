@@ -1,0 +1,49 @@
+# Checks that run on every push and pull request. Nothing here can publish or deploy.
+# Only GitHub's own actions are used, each pinned to a full commit SHA (the tag is in the comment).
+# Why: in March 2026 attackers force-moved version tags of a popular third-party scanner action to
+# malicious code. A tag can be moved; a commit SHA cannot. Dependabot (see dependabot.yml) proposes updates.
+name: Checks
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Script unit tests
+        run: |
+          set -e
+          for d in ai python review ci network detect vuln; do
+            echo "== $d"
+            (cd "docs/scripts/$d" && python -m unittest)
+          done
+      - name: Nothing sensitive in the repo
+        run: python docs/scripts/ci/sensitive_scan.py .
+      - name: Plan pages are cross-linked
+        run: python docs/scripts/ci/crosslink_check.py docs
+      - name: Write-ups follow the six-question format
+        run: python docs/scripts/ci/writeup_check.py docs/writeups
+      - name: Compose files parse
+        run: |
+          set -e
+          for f in docs/scripts/containers/*/compose.yaml docs/scripts/vaultwarden/compose.yaml; do
+            echo "== $f"
+            docker compose -f "$f" config -q
+          done
+      - name: Site builds with no warnings
+        run: |
+          pip install "mkdocs<2" mkdocs-material
+          mkdocs build --strict
