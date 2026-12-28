@@ -1,0 +1,7 @@
+username,enabled,last_logon,groups
+alice.demo,true,2026-11-20,GG-Finance
+bob.demo,true,2026-11-25,GG-IT|Domain Admins
+carol.demo,true,2026-09-01,GG-HR
+dave.demo,true,2026-11-01,GG-Finance|GG-IT
+erin.demo,true,2026-06-01,GG-IT
+svc.legacy,true,2026-11-24,GG-IT

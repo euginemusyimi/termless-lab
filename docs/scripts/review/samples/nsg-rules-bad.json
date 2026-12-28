@@ -1,0 +1,4 @@
+[{"name":"Allow-RDP-Any","direction":"Inbound","access":"Allow","sourceAddressPrefix":"*","destinationPortRange":"3389","priority":100},
+ {"name":"Allow-SSH-MyIP","direction":"Inbound","access":"Allow","sourceAddressPrefix":"203.0.113.10/32","destinationPortRange":"22","priority":110},
+ {"name":"Allow-All-Internet","direction":"Inbound","access":"Allow","sourceAddressPrefix":"Internet","destinationPortRange":"*","priority":120},
+ {"name":"Allow-Web","direction":"Inbound","access":"Allow","sourceAddressPrefix":"*","destinationPortRange":"443","priority":130}]

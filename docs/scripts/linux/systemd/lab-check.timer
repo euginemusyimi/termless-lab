@@ -1,0 +1,11 @@
+# Fires lab-check.service every night. Persistent=true runs a missed run after the VM was off.
+[Unit]
+Description=Nightly lab segmentation check
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

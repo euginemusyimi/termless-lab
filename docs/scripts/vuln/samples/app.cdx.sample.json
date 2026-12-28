@@ -1,0 +1,19 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-000000000001",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-01-01T00:00:00Z",
+    "tools": {"components": [{"type": "application", "name": "sample-generator", "version": "0.0.1"}]},
+    "authors": [{"name": "Lab Author"}],
+    "lifecycles": [{"phase": "build"}]
+  },
+  "components": [
+    {"type": "library", "bom-ref": "a", "name": "examplelib", "version": "1.2.3", "supplier": {"name": "Example Org"},
+     "purl": "pkg:npm/examplelib@1.2.3", "hashes": [{"alg": "SHA-256", "content": "aa"}], "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "library", "bom-ref": "b", "name": "olddep", "version": "0.9.0", "purl": "pkg:npm/olddep@0.9.0"},
+    {"type": "library", "bom-ref": "c", "name": "noversion"}
+  ],
+  "dependencies": [{"ref": "a", "dependsOn": ["b"]}, {"ref": "b", "dependsOn": []}]
+}

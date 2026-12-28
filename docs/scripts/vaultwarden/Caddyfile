@@ -1,0 +1,6 @@
+# DRAFT. Caddy issues a certificate from its own local CA ("tls internal").
+# Each client must trust Caddy's root certificate (distribute it by GPO) or the browser will warn.
+vault.termlesssolution.local {
+	tls internal
+	reverse_proxy vaultwarden:80
+}

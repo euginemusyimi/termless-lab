@@ -1,0 +1,12 @@
+# Source: a WORKSTATIONS host that is NOT the admin host (10.10.30.10 may reach the GUI).
+# Expectations come from my as-built rule table. Edit them when the rules change.
+# target,port,expect,note
+10.10.30.1,53,allow,DNS to the firewall
+10.10.30.1,443,block,GUI blocked for non-admin hosts
+10.10.20.10,389,allow,AD LDAP to DC01
+10.10.20.10,445,allow,AD SMB to DC01
+10.10.20.10,3389,block,RDP is not in the AD port list
+10.10.20.10,5985,block,WinRM is not in the AD port list
+10.10.20.50,22,block,other server addresses are blocked
+10.10.10.1,22,block,MGMT is an internal network
+1.1.1.1,443,allow,internet allowed

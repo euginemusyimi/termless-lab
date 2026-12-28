@@ -1,0 +1,8 @@
+# Source: a SERVERS host that is NOT the NetBird router (10.10.20.50 has a temporary pass rule).
+# target,port,expect,note
+10.10.20.1,53,allow,DNS to the SERVERS gateway
+10.10.20.1,443,block,GUI blocked from SERVERS
+10.10.30.10,22,block,SERVERS may not start connections to other internal networks
+10.10.40.100,22,block,same
+10.10.10.1,22,block,same
+1.1.1.1,443,allow,internet allowed

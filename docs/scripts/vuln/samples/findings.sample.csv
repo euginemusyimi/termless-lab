@@ -1,0 +1,8 @@
+cve,asset,cvss,criticality,exposure
+CVE-2099-0001,web01,9.8,high,internet
+CVE-2099-0002,db01,9.8,high,internal
+CVE-2099-0003,ws01,7.5,low,internal
+CVE-2099-0004,dc01,5.3,high,internal
+CVE-2099-0005,web01,6.1,medium,internet
+CVE-2099-0006,ws02,3.1,low,internal
+CVE-2099-0007,fw01,8.1,high,internet

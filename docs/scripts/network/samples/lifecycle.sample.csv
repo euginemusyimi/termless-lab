@@ -1,0 +1,6 @@
+item,kind,end_of_sale,end_of_support,notes
+core-sw-example (fictional),hardware,2024-06-30,2026-06-30,fictional dates for the test
+wlc-example (fictional),hardware,2025-07-22,2027-07-31,fictional dates for the test
+edge-fw-example (fictional),hardware,2023-01-01,2028-12-31,fictional dates for the test
+mgmt-server-example (fictional),software,,,no date recorded yet
+eval-licence-example (fictional),licence,,2027-01-16,fictional; shows the SOON case when run on 2026-12-20
