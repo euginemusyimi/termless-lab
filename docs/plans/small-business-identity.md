@@ -62,3 +62,4 @@ Cost rules: a budget alert on every Azure subscription, VMs deallocated after ea
 - Planned breaks to write up (the write-up says they were planted): mis-scope a Group Policy security filter and recover, and restore a deleted OU from the AD Recycle Bin. Format: [evidence write-up](../reference/evidence-writeup.md).
 - Non-human identities for agents and scripts: [securing AI systems](ai-security.md#6-identity-for-agents).
 - Intune security policies, a second Autopilot path and device reporting: [endpoint management plan](endpoint-management-mdm.md#more-exercises-added-23-dec-none-done-yet).
+- Second domain controller, AD sites and certificate services as design phases: [enterprise architecture plan](enterprise-architecture.md).

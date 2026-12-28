@@ -29,3 +29,4 @@ A free ticketing tool (GLPI, osTicket or Zammad) so every change and fault has a
 - Response-time metrics from incident records: [detection and analysis](detection-and-analysis.md#12-measuring-response).
 - A fault I fixed myself is recorded as a six-question write-up with an eight-field record: [evidence write-up](../reference/evidence-writeup.md).
 - Source of truth, lifecycle register, change window and on-call note: [network operations](network-operations.md).
+- A change record and rollback for each architecture phase: [enterprise architecture plan](enterprise-architecture.md).

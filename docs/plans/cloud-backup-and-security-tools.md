@@ -31,3 +31,4 @@ New AWS accounts get a free plan with credits for a limited time, and a payment 
 | Wazuh | Open-source endpoint detection and SIEM, runs permanently in the lab | Install, enrol the Windows and Linux VMs, read alerts |
 | Microsoft Defender | Endpoint protection from my tenant | Use alongside the Intune compliance policy |
 | CrowdStrike Falcon | Commercial endpoint detection | A 15-day trial is short, so I prepare first: a Windows and a Linux VM, and a written test list (install the sensor, a benign detection test, a host isolation test, a policy change, removing the sensor). I apply only when ready and describe myself accurately. Nothing else depends on it |
+- A separate BACKUP zone and timed restore test: [enterprise architecture plan](enterprise-architecture.md).

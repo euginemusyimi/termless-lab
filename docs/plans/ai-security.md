@@ -151,3 +151,4 @@ That any tool here has run on a real model, server, document set or log; that a 
 - Containers for sandboxing an agent: [platform skills](platform-skills.md). Firewall rules for an agent VM: [network projects](network-projects.md).
 - Linux basics first: [Linux track](linux-rhcsa-track.md).
 - Detection ideas for injection attempts in logs: [detection and analysis](detection-and-analysis.md).
+- Zone layout for an agent VM: [enterprise architecture plan](enterprise-architecture.md).

@@ -155,3 +155,4 @@ The two scripts pass their tests, which shows the logic works on made-up data. I
 - Planned breaks for remote access to write up (planted, and the write-up says so): a certificate or CA mismatch, and a split-tunnel route that is never pushed. Format: [evidence write-up](../reference/evidence-writeup.md).
 - Running the network once it is built (source of truth, reports, lifecycle, change and rollback): [network operations](network-operations.md).
 - A firewall zone and rules for an AI agent VM: [securing AI systems](ai-security.md).
+- Zone-by-zone flow matrix and build phases: [enterprise architecture plan](enterprise-architecture.md).

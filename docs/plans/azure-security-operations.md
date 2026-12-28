@@ -73,3 +73,4 @@ Nothing in this plan has been run. I will record what I did in a debrief, with s
 - Hub-and-spoke and ExpressRoute design notes for the network side: [network operations](network-operations.md).
 - Agent identities with short-lived read-only tokens, and agent audit logs: [securing AI systems](ai-security.md#6-identity-for-agents).
 - Intune and Conditional Access in the same tenant: [endpoint management plan](endpoint-management-mdm.md).
+- The Azure hub as part of the target design: [enterprise architecture plan](enterprise-architecture.md).

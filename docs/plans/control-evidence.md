@@ -89,3 +89,4 @@ Nothing on this page has been run against my real environment. Each control gets
 - Device login control (RADIUS, TACACS+) and the lifecycle register as controls to evidence: [network operations](network-operations.md).
 - Tamper-evident logs, model cards and risk screens for AI agents: [securing AI systems](ai-security.md#11-governance-paperwork).
 - Intune compliance and endpoint policy results, plus the device report: [endpoint management plan](endpoint-management-mdm.md#reporting-on-managed-devices).
+- Exit tests for each architecture phase: [enterprise architecture plan](enterprise-architecture.md).
