@@ -44,3 +44,4 @@ I use an AI assistant to draft commands and explanations, and I verify them agai
 
 - Two-site network, break-and-fix, DNS drills and automatic firewall backups: [network projects](network-projects.md).
 - Operations side of these labs (NetBox, device login control, reports, lifecycle, load balancing, fabric sizing): [network operations](network-operations.md).
+- A fuller target design (zones, flow matrix, build phases) that extends item 1: [enterprise architecture plan](enterprise-architecture.md).

@@ -93,3 +93,4 @@ Every claim on this page is a plan. I will publish a result only after I have th
 - Firewall rules and NTP groundwork the collector depends on: [network projects](network-projects.md) and the [time debrief](../debriefs/debrief-ntp-floating-rule-order.md). What reads the collector's output: [detection and analysis](detection-and-analysis.md).
 - Each drill ends in a debrief or incident report; the fifteen-minute version is the [evidence write-up](../reference/evidence-writeup.md).
 - Agent tool-call logs as a collector source: [securing AI systems](ai-security.md#10-watching-agents).
+- Monitoring phase and zone layout: [enterprise architecture plan](enterprise-architecture.md).

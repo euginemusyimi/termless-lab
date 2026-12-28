@@ -1,0 +1,34 @@
+# DRAFT, not run yet. Vaultwarden behind Caddy with an internal (self-signed) certificate authority.
+# The web vault needs HTTPS, so there is no plain-HTTP port published for the vault itself.
+# No secrets in this file. The admin page stays off unless I set ADMIN_TOKEN (an Argon2 hash)
+# in an env file that is not in the repo.
+# Check env var names against the Vaultwarden wiki for the version I pin before starting.
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest   # pin a version tag before real use
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.termlesssolution.local"
+      SIGNUPS_ALLOWED: "false"         # accounts are created by invitation only
+      INVITATIONS_ALLOWED: "true"
+      ORG_GROUPS_ENABLED: "true"       # needed for groups
+      ORG_EVENTS_ENABLED: "true"       # event log for the organization (audit trail)
+    volumes:
+      - ./vw-data:/data                # back this folder up; it is the whole vault
+    expose:
+      - "80"
+
+  caddy:
+    image: caddy:2
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  caddy-data:

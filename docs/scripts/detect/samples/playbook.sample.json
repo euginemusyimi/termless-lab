@@ -1,0 +1,5 @@
+{"never_block": ["10.10.20.1"],
+ "rules": [
+  {"match": {"rule": "BRUTE-FORCE", "min_severity": "medium"}, "actions": ["ticket", "block_ip", "propose_disable_user"]},
+  {"match": {"rule": "SPRAY"}, "actions": ["ticket", "block_ip"]}
+ ]}

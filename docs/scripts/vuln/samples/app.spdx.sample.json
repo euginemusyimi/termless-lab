@@ -1,0 +1,7 @@
+{"spdxVersion": "SPDX-2.3", "SPDXID": "SPDXRef-DOCUMENT", "name": "sample",
+ "creationInfo": {"created": "2026-01-01T00:00:00Z", "creators": ["Tool: sample-generator-0.0.1", "Person: Lab Author"]},
+ "packages": [{"SPDXID": "SPDXRef-a", "name": "examplelib", "versionInfo": "1.2.3", "supplier": "Organization: Example Org",
+   "licenseConcluded": "MIT", "checksums": [{"algorithm": "SHA256", "checksumValue": "aa"}],
+   "externalRefs": [{"referenceType": "purl", "referenceLocator": "pkg:npm/examplelib@1.2.3"}]},
+  {"SPDXID": "SPDXRef-b", "name": "olddep", "licenseConcluded": "NOASSERTION"}],
+ "relationships": [{"spdxElementId": "SPDXRef-a", "relationshipType": "DEPENDS_ON", "relatedSpdxElement": "SPDXRef-b"}]}

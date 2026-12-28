@@ -1,0 +1,17 @@
+# OWASP Juice Shop: a deliberately insecure web app for practising web testing.
+# Status: DRAFT. `docker compose config` parses it; it has not been run.
+#
+# It is vulnerable on purpose, so it is bound to the VM's loopback only.
+# Reach it from my admin PC through an SSH tunnel:
+#     ssh -L 3000:127.0.0.1:3000 <user>@<lab-vm>      then browse http://127.0.0.1:3000
+# Never publish it to a network I do not control, and never reuse a real password in it.
+name: juice-shop
+services:
+  juice-shop:
+    image: bkimminich/juice-shop
+    restart: "no"
+    ports: ["127.0.0.1:3000:3000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    pids_limit: 200

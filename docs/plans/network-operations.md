@@ -114,3 +114,4 @@ Behind the work already in flight (the log collector and its firewall rule), I w
 - Records, tickets and change control: [service management](service-management.md) and [control evidence](control-evidence.md).
 - Cloud side: [Azure operations](azure-security-operations.md).
 - Log collector this work follows: [security drills](security-drills.md).
+- Management zone, bastion and NetBox in the wider target layout: [enterprise architecture plan](enterprise-architecture.md).

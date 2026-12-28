@@ -22,7 +22,11 @@ markdown_extensions:
   - toc: {permalink: true}
   - attr_list
   - md_in_html
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tasklist: {custom_checkbox: true}
 nav:
   - Home: index.md
@@ -59,6 +63,7 @@ nav:
       - Five security drills: plans/security-drills.md
       - Using AI tools on my lab safely: plans/ai-in-the-lab.md
       - Securing AI systems and agents: plans/ai-security.md
+      - Taking the lab closer to a real enterprise design: plans/enterprise-architecture.md
       - Endpoint protection, device management and passwords: plans/endpoint-defence-stack.md
       - Eight security controls with evidence: plans/control-evidence.md
       - Automation, containers, web testing and storage: plans/platform-skills.md

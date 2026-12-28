@@ -1,0 +1,20 @@
+# Runs the segmentation check once. Started by lab-check.timer.
+# Install:  sudo install -m 0644 lab-check.service lab-check.timer /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now lab-check.timer
+# Result:   systemctl list-timers lab-check.timer      journalctl -u lab-check.service -n 50
+# The script exits non-zero when any line differs from the expectation, so
+# `systemctl is-failed lab-check.service` is a one-line "did the firewall drift?" check.
+[Unit]
+Description=Lab segmentation check (compare firewall behaviour with expectations)
+Documentation=https://github.com/euginemusyimi/termless-lab
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/segmentation-check.sh /etc/lab/segmentation-expectations.csv 3
+# This only opens TCP connections and reads one file, so give it nothing else.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes

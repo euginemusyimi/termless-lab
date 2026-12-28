@@ -15,6 +15,7 @@ Legend: ✅ built · 🟡 in progress · 🔲 planned
 | Evidence write-ups | Six-question short write-ups (two written, [index](writeups/index.md)), an eight-field record and a CI check; format on the [evidence write-up page](reference/evidence-writeup.md). Queue: OPNsense rebuild after a kernel panic, the NO-CARRIER draft, and planted breaks for AD, VPN, backup, monitoring and hybrid identity |
 | Network operations | A [plan](plans/network-operations.md) for NetBox, device login control, load balancing, fabric sizing, cloud connectivity and change/rollback, plus two built tools (capacity and availability report, lifecycle check) tested on made-up data only |
 | AI security | A [plan](plans/ai-security.md) for prompt-injection tests on my own model, MCP tool checks, agent tokens, model-file gates, RAG access control, a fuzz gate and model cards, plus ten small tested tools (made-up data only) | 🔲 planned, tools built |
+| Enterprise architecture | A [plan](plans/enterprise-architecture.md) adding a firewall pair, management and guest zones, backup zone, second DC and monitoring on top of what exists, with build phases and exit tests | 🔲 planned |
 
 ## In progress
 

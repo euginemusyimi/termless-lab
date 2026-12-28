@@ -155,3 +155,4 @@ I have no industrial equipment, so this is a reading exercise, not a lab. Topics
 - Capturing and decoding traffic for Zeek and Wireshark: [network projects](network-projects.md#4-decode-a-capture).
 - Prompt-injection and agent-misuse detections: [securing AI systems](ai-security.md#10-watching-agents).
 - A flagged-device report from an Intune export: [endpoint management plan](endpoint-management-mdm.md#reporting-on-managed-devices).
+- Monitoring placement in the target design: [enterprise architecture plan](enterprise-architecture.md).

@@ -1,0 +1,28 @@
+# Pulls the OPNsense configuration through its API and keeps dated private copies.
+# Run on a MANAGEMENT-VLAN VM, not on the firewall. The copies hold the firewall's secrets:
+# keep /var/lib/opn-backup on encrypted storage and copy it off the VM only to encrypted storage.
+#
+# Install:
+#   sudo install -m 0755 opn_backup.py /usr/local/bin/opn_backup.py
+#   sudo install -d -m 0700 /etc/lab
+#   sudo install -m 0600 apikey.txt /etc/lab/opn-api.key        # the file OPNsense gave me
+#   sudo install -m 0644 firewall-cert.pem /etc/lab/opn-ca.pem
+#   sudo install -m 0644 opn-backup.service opn-backup.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now opn-backup.timer
+# Edit --url to the firewall's management address first.
+[Unit]
+Description=OPNsense configuration backup
+Documentation=https://github.com/euginemusyimi/termless-lab
+
+[Service]
+Type=oneshot
+LoadCredential=opn:/etc/lab/opn-api.key
+ExecStart=/usr/bin/python3 /usr/local/bin/opn_backup.py --url https://10.10.10.1 --cred-file ${CREDENTIALS_DIRECTORY}/opn --cafile /etc/lab/opn-ca.pem --out-dir /var/lib/opn-backup --keep 60
+DynamicUser=yes
+StateDirectory=opn-backup
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes

@@ -92,3 +92,4 @@ Each fault I plant gets a [write-up](../reference/evidence-writeup.md) that says
 
 - Break-and-fix practice and packet-capture analysis that use these labs: [network projects](network-projects.md).
 - The wider network lab list: [network engineering labs](network-engineering-labs.md).
+- Where the simulated campus fits in the larger target design: [enterprise architecture plan](enterprise-architecture.md).
