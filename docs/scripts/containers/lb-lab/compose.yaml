@@ -1,0 +1,38 @@
+# Load-balancer lab: HAProxy in front of two identical web servers.
+# Status: DRAFT. `docker compose config` parses it; it has not been run (no Docker daemon here).
+#
+# Run on a lab VM:   docker compose up -d
+# Try it:            curl -s http://127.0.0.1:8080/        (repeat: web1, web2, web1 ...)
+# Fail a backend:    docker compose stop web1              (watch /stats go red, then curl again)
+# Recover:           docker compose start web1
+#
+# Nothing here is published beyond the VM's own loopback unless LB_BIND is changed.
+name: lb-lab
+
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 128m
+  pids_limit: 100
+
+services:
+  web1:
+    <<: *hardened
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    volumes: ["./web1:/usr/share/nginx/html:ro"]
+    tmpfs: ["/tmp"]
+  web2:
+    <<: *hardened
+    image: nginxinc/nginx-unprivileged:stable-alpine
+    volumes: ["./web2:/usr/share/nginx/html:ro"]
+    tmpfs: ["/tmp"]
+  lb:
+    <<: *hardened
+    image: haproxy:lts-alpine
+    depends_on: [web1, web2]
+    volumes: ["./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"]
+    ports:
+      - "${LB_BIND:-127.0.0.1}:8080:8080"   # the balanced site
+      - "127.0.0.1:8404:8404"               # HAProxy stats page, loopback only

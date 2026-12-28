@@ -1,0 +1,4 @@
+{"id":"A1","rule":"BRUTE-FORCE","severity":"high","src_ip":"203.0.113.9","user":"alice","host":"srv01"}
+{"id":"A2","rule":"BRUTE-FORCE","severity":"high","src_ip":"10.10.30.55","user":"bob","host":"srv01"}
+{"id":"A3","rule":"EXTERNAL-LOGIN","severity":"low","src_ip":"198.51.100.4","user":"carol","host":"vpn"}
+{"id":"A4","rule":"SPRAY","severity":"medium","src_ip":"10.10.20.1","user":"dave","host":"dc01"}

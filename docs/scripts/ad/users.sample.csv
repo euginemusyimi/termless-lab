@@ -1,0 +1,41 @@
+SamAccountName,GivenName,Surname,Department,Title,Manager,Office,Phone
+akimani,Amara,Kimani,Executive,Chief Executive,,HQ Floor 3,555-0110
+bnakamura,Brian,Nakamura,Executive,Executive Assistant,akimani,HQ Floor 3,555-0111
+cduarte,Chloe,Duarte,Finance,Finance Manager,,HQ Floor 2,555-0120
+dlindqvist,Daniel,Lindqvist,Finance,Accountant,cduarte,HQ Floor 2,555-0121
+embeki,Esther,Mbeki,Finance,Accounts Payable Clerk,cduarte,HQ Floor 2,555-0122
+fbanda,Farid,Banda,Finance,Payroll Officer,cduarte,HQ Floor 2,555-0123
+ghartman,Grace,Hartman,Finance,Accountant,cduarte,HQ Floor 2,555-0124
+hnovak,Hassan,Novak,Finance,Accounts Payable Clerk,cduarte,HQ Floor 2,555-0125
+ipetrov,Irene,Petrov,HR,HR Manager,,HQ Floor 2,555-0130
+jlindqvist,Jabari,Lindqvist,HR,HR Generalist,ipetrov,HQ Floor 2,555-0131
+kfischer,Keiko,Fischer,HR,Recruiter,ipetrov,HQ Floor 2,555-0132
+labara,Liam,Abara,HR,HR Generalist,ipetrov,HQ Floor 2,555-0133
+mlindqvist,Mina,Lindqvist,IT,IT Manager,,HQ Floor 1,555-0140
+nmbeki,Noah,Mbeki,IT,Systems Administrator,mlindqvist,HQ Floor 1,555-0141
+osato,Olivia,Sato,IT,Helpdesk Technician,mlindqvist,HQ Floor 1,555-0142
+psato,Priya,Sato,IT,Network Engineer,mlindqvist,HQ Floor 1,555-0143
+qmbeki,Quinn,Mbeki,IT,Systems Administrator,mlindqvist,HQ Floor 1,555-0144
+rwhitfield,Rosa,Whitfield,IT,Helpdesk Technician,mlindqvist,HQ Floor 1,555-0145
+smbeki,Samuel,Mbeki,IT,Network Engineer,mlindqvist,HQ Floor 1,555-0146
+tbanda,Tessa,Banda,Sales,Sales Manager,,HQ Floor 2,555-0150
+usato,Umar,Sato,Sales,Account Executive,tbanda,HQ Floor 2,555-0151
+vlindqvist,Vera,Lindqvist,Sales,Sales Representative,tbanda,HQ Floor 2,555-0152
+wpetrov,Wanjiru,Petrov,Sales,Sales Coordinator,tbanda,HQ Floor 2,555-0153
+xhartman,Xavier,Hartman,Sales,Account Executive,tbanda,HQ Floor 2,555-0154
+ywhitfield,Yusuf,Whitfield,Sales,Sales Representative,tbanda,HQ Floor 2,555-0155
+zpetrov,Zara,Petrov,Sales,Sales Coordinator,tbanda,HQ Floor 2,555-0156
+alindqvist,Aidan,Lindqvist,Sales,Account Executive,tbanda,HQ Floor 2,555-0157
+bpetrov,Bella,Petrov,Sales,Sales Representative,tbanda,HQ Floor 2,555-0158
+cpetrov,Caleb,Petrov,Sales,Sales Coordinator,tbanda,HQ Floor 2,555-0159
+dduarte,Dina,Duarte,Sales,Account Executive,tbanda,HQ Floor 2,555-01510
+elindqvist,Elias,Lindqvist,Operations,Operations Manager,,Warehouse,555-0160
+fwhitfield,Fiona,Whitfield,Operations,Operations Analyst,elindqvist,Warehouse,555-0161
+glindqvist,Gideon,Lindqvist,Operations,Logistics Coordinator,elindqvist,Warehouse,555-0162
+hbanda,Hana,Banda,Operations,Warehouse Supervisor,elindqvist,Warehouse,555-0163
+inakamura,Isaac,Nakamura,Operations,Operations Analyst,elindqvist,Warehouse,555-0164
+jortega,Jelena,Ortega,Operations,Logistics Coordinator,elindqvist,Warehouse,555-0165
+ksato,Kofi,Sato,Operations,Warehouse Supervisor,elindqvist,Warehouse,555-0166
+lnakamura,Lena,Nakamura,Operations,Operations Analyst,elindqvist,Warehouse,555-0167
+mbanda,Mateo,Banda,Operations,Logistics Coordinator,elindqvist,Warehouse,555-0168
+nhartman,Nia,Hartman,Operations,Warehouse Supervisor,elindqvist,Warehouse,555-0169
